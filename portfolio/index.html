@@ -1,46 +1,714 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Riyana | Computer Science Engineering Student</title>
+<meta name="description" content="Riyana — 2nd year Computer Science Engineering student at PESITM Shivamogga. Aspiring software developer passionate about coding and problem-solving."/>
+<meta name="keywords" content="Riyana, portfolio, computer science, PESITM, Shivamogga, software developer, Java, Python, DSA"/>
+<meta name="author" content="Riyana"/>
+<meta property="og:title" content="Riyana | CS Engineering Student &amp; Developer"/>
+<meta property="og:description" content="Turning Curiosity Into Code — Personal Portfolio of Riyana"/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<style>
+/* ================================================================
+   RESET & BASE
+================================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  color:#3d2535;overflow-x:hidden;min-height:100vh;
+  background-color:#fdf4f5;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 0%,rgba(244,184,193,.30) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 15%,rgba(201,184,232,.22) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 100%,rgba(212,160,168,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 0% 70%,rgba(201,184,232,.14) 0%,transparent 50%);
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#fdf6f0}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#f4b8c1,#e8929e);border-radius:100px}
+::selection{background:rgba(244,184,193,.5);color:#c96b7a}
 
-    <!-- SEO Meta Tags -->
-    <title>Riyana | Computer Science Engineering Student & Developer</title>
-    <meta name="description" content="Riyana's personal portfolio — a 2nd year Computer Science Engineering student at PESITM Shivamogga, passionate about software development, problem-solving, and turning curiosity into code." />
-    <meta name="keywords" content="Riyana, portfolio, computer science, engineering student, PESITM, Shivamogga, software developer, Java, Python, DSA" />
-    <meta name="author" content="Riyana" />
-    <meta name="robots" content="index, follow" />
+/* ================================================================
+   AMBIENT BLOBS
+================================================================ */
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:-1;animation:blobAnim 10s ease-in-out infinite}
+.b1{width:480px;height:480px;background:radial-gradient(circle,rgba(244,184,193,.22) 0%,transparent 70%);top:-100px;left:-150px}
+.b2{width:420px;height:420px;background:radial-gradient(circle,rgba(201,184,232,.20) 0%,transparent 70%);top:30%;right:-150px;animation-delay:3s}
+.b3{width:380px;height:380px;background:radial-gradient(circle,rgba(212,160,168,.18) 0%,transparent 70%);bottom:10%;left:20%;animation-delay:6s}
+@keyframes blobAnim{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-18px) scale(1.08)}66%{transform:translate(-18px,18px) scale(0.95)}}
 
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Riyana | CS Engineering Student & Developer" />
-    <meta property="og:description" content="Personal portfolio of Riyana — CSE student at PESITM Shivamogga. Passionate about code, creativity, and continuous learning." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://riyana.dev" />
-    <meta property="og:image" content="/riyana.jpg" />
-    <meta property="og:site_name" content="Riyana Portfolio" />
+/* ================================================================
+   HELPERS
+================================================================ */
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.script{font-family:'Great Vibes',cursive}
+.gt{background:linear-gradient(135deg,#e8929e 0%,#c96b7a 40%,#c9b8e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+.pill-label{display:inline-flex;align-items:center;gap:7px;padding:5px 16px;border-radius:9999px;background:linear-gradient(135deg,rgba(244,184,193,.35),rgba(201,184,232,.25));border:1px solid rgba(244,184,193,.5);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c96b7a}
+.pill-label::before,.pill-label::after{content:'✦';font-size:9px;opacity:.8}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:600;line-height:1.15;color:#3d2535;margin-bottom:12px}
+.glass{background:rgba(255,255,255,.68);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(244,184,193,.30);border-radius:24px;box-shadow:0 4px 24px rgba(228,146,158,.12),inset 0 1px 0 rgba(255,255,255,.8)}
+.glass-h{background:rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(244,184,193,.28);border-radius:20px;transition:all .3s;box-shadow:0 4px 16px rgba(200,120,140,.07)}
+.glass-h:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(200,120,140,.14);background:rgba(255,255,255,.88)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border-radius:9999px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:all .3s ease;border:none}
+.btn-p{background:linear-gradient(135deg,#e8929e 0%,#c96b7a 100%);color:#fff;box-shadow:0 4px 20px rgba(201,107,122,.35)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,107,122,.45)}
+.btn-o{background:rgba(255,255,255,.65);color:#c96b7a;border:1.5px solid #f4b8c1;backdrop-filter:blur(8px)}
+.btn-o:hover{transform:translateY(-2px);background:rgba(244,184,193,.18);border-color:#e8929e;box-shadow:0 4px 18px rgba(244,184,193,.35)}
+.floral{text-align:center;color:#e8929e;letter-spacing:14px;font-size:16px;opacity:.6;padding:8px 0}
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Riyana | CS Engineering Student & Developer" />
-    <meta name="twitter:description" content="Personal portfolio of Riyana — CSE student passionate about code and creativity." />
-    <meta name="twitter:image" content="/riyana.jpg" />
+/* ================================================================
+   NAVBAR
+================================================================ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:all .35s ease}
+#nav.sc{background:rgba(253,244,245,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(244,184,193,.28);box-shadow:0 4px 24px rgba(200,120,140,.07);padding:11px 0}
+.ni{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:0 24px}
+.nlogo{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:none}
+.nmark{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f4b8c1,#c9b8e8);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:20px;color:#fff;box-shadow:0 4px 12px rgba(200,100,120,.28)}
+.nname{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#3d2535}
+.nlinks{display:flex;align-items:center;gap:28px;list-style:none}
+.nlinks button{background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:#7a4f5e;letter-spacing:.03em;transition:color .2s;position:relative;padding-bottom:2px}
+.nlinks button::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;border-radius:1px;background:linear-gradient(90deg,#e8929e,#c9b8e8);transition:width .3s}
+.nlinks button:hover,.nlinks button.act{color:#c96b7a}
+.nlinks button:hover::after,.nlinks button.act::after{width:100%}
+/* Resume button in nav */
+.nav-resume{padding:9px 22px;border-radius:9999px;background:linear-gradient(135deg,#e8929e,#c96b7a);color:#fff;font-size:13px;font-weight:500;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(201,107,122,.3);transition:all .3s;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.nav-resume:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(201,107,122,.42)}
+.hbg{display:none;background:none;border:none;cursor:pointer;color:#7a4f5e;padding:6px}
+.mmenu{display:none;flex-direction:column;gap:2px;padding:8px 16px 18px;background:rgba(253,244,245,.97);backdrop-filter:blur(24px);border-top:1px solid rgba(244,184,193,.22)}
+.mmenu.open{display:flex}
+.mmenu button{background:none;border:none;cursor:pointer;text-align:left;padding:11px 16px;border-radius:12px;font-size:14px;color:#7a4f5e;font-family:'DM Sans',sans-serif;transition:all .2s}
+.mmenu button:hover{background:rgba(244,184,193,.2);color:#c96b7a}
+@media(max-width:768px){.nlinks{display:none}.hbg{display:flex}}
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+/* ================================================================
+   HERO
+================================================================ */
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 0 60px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center;width:100%}
+.hero-text{display:flex;flex-direction:column;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:9999px;background:rgba(255,255,255,.75);border:1px solid rgba(244,184,193,.5);font-size:12px;font-weight:500;color:#c96b7a;letter-spacing:.07em;margin-bottom:22px;box-shadow:0 2px 12px rgba(200,100,120,.1)}
+.bdot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.4);animation:pdot 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pdot{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.hname{font-family:'Cormorant Garamond',serif;font-size:clamp(3.6rem,8vw,6rem);font-weight:700;line-height:1;color:#c96b7a;margin-bottom:6px}
+.hscript{font-family:'Great Vibes',cursive;font-size:clamp(1.5rem,3.5vw,2.3rem);color:#c9b8e8;display:block;white-space:nowrap;margin-bottom:18px}
+.hline{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.8vw,1.95rem);font-weight:500;font-style:italic;color:#7a6a72;margin-bottom:16px;line-height:1.3}
+.hdesc{font-size:15px;color:#9b6e7e;line-height:1.8;max-width:460px;margin-bottom:32px}
+.hbtns{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hsoc{display:flex;align-items:center;gap:16px}
+.slink{display:flex;align-items:center;gap:8px;font-size:13px;color:#9b6e7e;text-decoration:none;transition:color .2s}
+.slink:hover{color:#c96b7a}
+.sicon{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.75);border:1px solid rgba(244,184,193,.4);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+.slink:hover .sicon{transform:scale(1.1);box-shadow:0 4px 14px rgba(244,184,193,.4)}
+.ssep{color:rgba(201,184,232,.5);font-size:10px}
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Great+Vibes&display=swap"
-      rel="stylesheet"
-    />
+/* photo */
+.photo-col{flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.photo-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
+@keyframes fpAnim{0%,100%{transform:translateY(0) rotate(0deg)}40%{transform:translateY(-12px) rotate(.5deg)}70%{transform:translateY(-6px) rotate(-.3deg)}}
+@keyframes spAnim{0%,100%{transform:translateY(0) scale(1);opacity:.7}50%{transform:translateY(-8px) scale(1.3);opacity:1}}
+.pr1{position:absolute;border-radius:50%;width:308px;height:308px;border:1.5px dashed rgba(244,184,193,.38);animation:fpAnim 5s ease-in-out infinite reverse;pointer-events:none}
+.pr2{position:absolute;border-radius:50%;width:346px;height:346px;border:1px dashed rgba(201,184,232,.25);animation:fpAnim 7s ease-in-out infinite;pointer-events:none}
+.sp{position:absolute;border-radius:50%;background:linear-gradient(135deg,#f4b8c1,#c9b8e8);pointer-events:none;z-index:3}
+.sp1{width:10px;height:10px;top:4%;left:-6%;animation:spAnim 3s ease-in-out infinite;box-shadow:0 0 10px rgba(244,184,193,.9)}
+.sp2{width:7px;height:7px;top:16%;right:-6%;animation:spAnim 4s ease-in-out infinite 1s;box-shadow:0 0 8px rgba(201,184,232,.9)}
+.sp3{width:8px;height:8px;bottom:16%;left:-6%;animation:spAnim 3.5s ease-in-out infinite .5s;box-shadow:0 0 9px rgba(244,184,193,.9)}
+.sp4{width:6px;height:6px;bottom:5%;right:-5%;animation:spAnim 5s ease-in-out infinite 2s;box-shadow:0 0 7px rgba(201,184,232,.9)}
+.sp5{width:5px;height:5px;top:40%;right:-5%;background:linear-gradient(135deg,#d4a0a8,#c9b8e8);animation:spAnim 4.5s ease-in-out infinite 1.5s;box-shadow:0 0 6px rgba(212,160,168,.9)}
+.pframe{width:268px;height:328px;border-radius:50%;position:relative;overflow:hidden;z-index:1;border:3px solid rgba(255,255,255,.95);outline:2.5px solid rgba(244,184,193,.5);outline-offset:6px;box-shadow:0 0 0 8px rgba(255,255,255,.4),0 0 30px rgba(244,184,193,.5),0 0 60px rgba(201,184,232,.3),0 20px 50px rgba(200,120,140,.22);animation:fpAnim 5s ease-in-out infinite}
+.pframe img{width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block}
+.pframe-fallback{width:100%;height:100%;background:linear-gradient(145deg,rgba(244,184,193,.3),rgba(201,184,232,.3));display:flex;align-items:center;justify-content:center;font-size:72px}
+.pframe::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(145deg,rgba(255,255,255,.15) 0%,transparent 50%,rgba(201,184,232,.08) 100%);pointer-events:none}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:5px;color:#b08090;cursor:pointer;background:none;border:none;font-size:11px;letter-spacing:.15em;text-transform:uppercase;transition:color .2s;margin:48px auto 0;animation:bcue 1.6s ease-in-out infinite}
+.scroll-cue:hover{color:#c96b7a}
+@keyframes bcue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
-    <!-- Theme color for mobile browsers -->
-    <meta name="theme-color" content="#f4b8c1" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+/* responsive hero */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;justify-items:center;gap:36px}
+  .hero-text{align-items:center;text-align:center}
+  .hdesc{margin-left:auto;margin-right:auto}
+  .hbtns{justify-content:center}
+  .hsoc{justify-content:center}
+  .pframe{width:210px;height:260px}
+  .pr1{width:238px;height:238px}
+  .pr2{width:272px;height:272px}
+}
+
+/* ================================================================
+   ABOUT
+================================================================ */
+#about{padding:100px 0}
+.about-grid{display:grid;gap:48px}
+@media(min-width:1024px){.about-grid{grid-template-columns:1fr 1fr;align-items:center}}
+.ap{font-size:15px;color:#7a4f5e;line-height:1.85;margin-bottom:16px}
+.ap strong{color:#3d2535;font-weight:600}
+.ap em{color:#c96b7a;font-style:normal;font-weight:500}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.sc{padding:16px 12px;text-align:center;border-radius:20px;background:rgba(255,255,255,.68);border:1px solid rgba(244,184,193,.3);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(200,120,140,.07)}
+.sv{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#c96b7a;margin-bottom:3px}
+.sl{font-size:10px;color:#b08090;text-transform:uppercase;letter-spacing:.1em}
+.trait-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tc{padding:20px 18px;border-radius:20px;background:rgba(255,255,255,.65);border:1px solid rgba(244,184,193,.28);backdrop-filter:blur(12px);transition:all .3s;box-shadow:0 4px 16px rgba(200,120,140,.07)}
+.tc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(200,120,140,.14);background:rgba(255,255,255,.88)}
+.ti{font-size:20px;margin-bottom:9px;display:block}
+.tt{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:#3d2535;margin-bottom:4px}
+.td{font-size:12px;color:#b08090;line-height:1.6}
+
+/* ================================================================
+   EDUCATION
+================================================================ */
+#education{padding:100px 0}
+.edu-wrap{max-width:660px;margin:0 auto}
+.edu-card{padding:36px;border-radius:28px;background:rgba(255,255,255,.72);border:1px solid rgba(244,184,193,.3);backdrop-filter:blur(20px);position:relative;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 40px rgba(200,120,140,.1),inset 0 1px 0 rgba(255,255,255,.9)}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f4b8c1,#c9b8e8,#d4a0a8)}
+.edu-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px}
+.edu-ico{width:50px;height:50px;border-radius:15px;flex-shrink:0;background:linear-gradient(135deg,rgba(244,184,193,.4),rgba(201,184,232,.4));display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(244,184,193,.3)}
+.edu-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:3px 11px;border-radius:9999px;background:rgba(244,184,193,.25);border:1px solid rgba(244,184,193,.5);color:#c96b7a;margin-bottom:7px;letter-spacing:.04em}
+.edu-deg{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:#3d2535}
+.edu-br{color:#c96b7a;font-weight:500;font-size:14px;margin-top:2px}
+.edu-col{color:#b08090;font-size:13px;margin-top:4px;line-height:1.5}
+.edu-yr{color:#c0a0a8;font-size:12px;margin-top:3px}
+.sem-sec{border-top:1px solid rgba(244,184,193,.25);padding-top:20px}
+.sem-lbl{font-size:11px;font-weight:600;color:#7a4f5e;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;display:flex;align-items:center;gap:7px}
+.sem-row{margin-bottom:14px}
+.sem-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.sem-n{font-size:13px;color:#7a4f5e}
+.sem-s{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:#c96b7a}
+.sem-s small{font-family:'DM Sans',sans-serif;font-size:11px;color:#b08090;font-weight:400}
+.btrack{height:6px;background:rgba(244,184,193,.2);border-radius:3px;overflow:hidden}
+.bfill{height:100%;border-radius:3px;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.bf1{background:linear-gradient(90deg,#f4b8c1,#c9b8e8)}
+.bf2{background:linear-gradient(90deg,#c9b8e8,#d4a0a8)}
+.edu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+/* ================================================================
+   SKILLS
+================================================================ */
+#skills{padding:100px 0}
+.pill-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.skill-pill{padding:8px 18px;border-radius:9999px;font-size:13px;font-weight:500;background:rgba(255,255,255,.72);border:1px solid rgba(244,184,193,.4);color:#c96b7a;cursor:default;transition:all .3s;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(200,100,120,.07)}
+.skill-pill:hover{background:rgba(255,255,255,.92);border-color:#e8929e;transform:translateY(-2px);box-shadow:0 6px 18px rgba(200,100,120,.16)}
+.sk-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:1024px){.sk-cards{grid-template-columns:repeat(4,1fr)}}
+.sk-card{padding:20px 16px;border-radius:20px;background:rgba(255,255,255,.65);border:1px solid rgba(244,184,193,.28);backdrop-filter:blur(12px);transition:all .3s;box-shadow:0 4px 16px rgba(200,120,140,.07)}
+.sk-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(200,120,140,.14);background:rgba(255,255,255,.88)}
+.ski{font-size:20px;margin-bottom:9px}
+.skl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.11em;color:#c96b7a;margin-bottom:11px}
+.skim{display:flex;align-items:center;gap:7px;font-size:13px;color:#7a4f5e;margin-bottom:6px}
+.skd{width:5px;height:5px;border-radius:50%;background:#f4b8c1;flex-shrink:0}
+
+/* ================================================================
+   PROJECTS
+================================================================ */
+#projects{padding:100px 0}
+.proj-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px}
+.proj-g{display:grid;gap:16px}
+@media(min-width:640px){.proj-g{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.proj-g{grid-template-columns:1fr 1fr 1fr}}
+.pcard{padding:24px;border-radius:22px;background:rgba(255,255,255,.68);border:1px solid rgba(244,184,193,.28);backdrop-filter:blur(16px);display:flex;flex-direction:column;transition:all .3s;position:relative;overflow:hidden;min-height:200px;box-shadow:0 4px 20px rgba(200,120,140,.07)}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,#f4b8c1,#c9b8e8,#d4a0a8);opacity:0;transition:opacity .3s}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(200,120,140,.15);background:rgba(255,255,255,.88)}
+.pcard:hover::before{opacity:1}
+.eb{position:absolute;top:12px;right:12px;font-size:10px;padding:3px 9px;border-radius:9999px;background:rgba(244,184,193,.2);border:1px solid rgba(244,184,193,.4);color:#c96b7a}
+.pt{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:#3d2535;margin-bottom:8px}
+.pd{font-size:13px;color:#b08090;line-height:1.72;flex:1}
+.ptags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tp{font-size:11px;font-weight:500;padding:3px 11px;border-radius:9999px;background:rgba(244,184,193,.2);border:1px solid rgba(244,184,193,.4);color:#c96b7a}
+.tl{font-size:11px;font-weight:500;padding:3px 11px;border-radius:9999px;background:rgba(201,184,232,.2);border:1px solid rgba(201,184,232,.4);color:#7c5cb4}
+.add-c{border-radius:22px;border:2px dashed rgba(244,184,193,.4);background:rgba(255,255,255,.4);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#d4a0a8;transition:all .3s}
+.add-c:hover{border-color:#e8929e;color:#c96b7a}
+.add-circle{width:38px;height:38px;border-radius:50%;border:2px dashed currentColor;display:flex;align-items:center;justify-content:center;font-size:18px}
+
+/* ================================================================
+   ACHIEVEMENTS
+================================================================ */
+#achievements{padding:100px 0}
+.ach-card{max-width:640px;margin:0 auto;padding:34px 38px;border-radius:28px;background:linear-gradient(135deg,rgba(255,215,100,.07),rgba(255,180,100,.04));border:1px solid rgba(212,168,67,.3);backdrop-filter:blur(20px);position:relative;overflow:hidden;box-shadow:0 8px 36px rgba(200,120,140,.1),inset 0 1px 0 rgba(255,255,255,.9)}
+.ach-card::after{content:'✦ ✦ ✦';position:absolute;bottom:16px;right:22px;font-size:10px;color:#f4b8c1;letter-spacing:6px;opacity:.6}
+.ach-in{display:flex;gap:18px;align-items:flex-start}
+.ach-ico{width:52px;height:52px;border-radius:16px;flex-shrink:0;background:linear-gradient(135deg,rgba(255,215,100,.25),rgba(255,180,100,.15));border:1px solid rgba(255,200,100,.3);display:flex;align-items:center;justify-content:center;font-size:24px}
+.ach-bs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.bg{font-size:11px;font-weight:600;padding:3px 13px;border-radius:9999px;background:rgba(255,215,0,.12);border:1px solid rgba(255,200,80,.3);color:#c9820a}
+.by{font-size:11px;padding:3px 13px;border-radius:9999px;background:rgba(244,184,193,.15);border:1px solid rgba(244,184,193,.35);color:#b08090}
+.at{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#3d2535;margin-bottom:7px}
+.ad{font-size:13px;color:#7a4f5e;line-height:1.7}
+.ach-more{text-align:center;margin-top:20px;color:#b08090;font-size:13px;font-style:italic}
+
+/* ================================================================
+   RESUME
+================================================================ */
+#resume{padding:60px 0}
+.res-card{max-width:560px;margin:0 auto;padding:44px 32px;border-radius:28px;text-align:center;background:rgba(255,255,255,.72);border:1px solid rgba(244,184,193,.28);backdrop-filter:blur(20px);position:relative;overflow:hidden;box-shadow:0 12px 48px rgba(200,120,140,.1),inset 0 1px 0 rgba(255,255,255,.9)}
+.res-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(244,184,193,.14) 0%,transparent 60%);pointer-events:none}
+.res-icon{font-size:40px;margin-bottom:14px;display:block}
+.res-title{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:600;margin-bottom:9px;color:#3d2535}
+.res-desc{font-size:14px;color:#b08090;line-height:1.75;max-width:320px;margin:0 auto 26px}
+.res-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ================================================================
+   CONTACT
+================================================================ */
+#contact{padding:100px 0}
+.cg{display:grid;gap:60px}
+@media(min-width:1024px){.cg{grid-template-columns:1fr 1fr;align-items:start}}
+.cdesc{font-size:15px;color:#7a4f5e;line-height:1.85;margin-bottom:14px}
+.cloc{display:flex;align-items:center;gap:7px;font-size:13px;color:#b08090}
+.clinks{display:flex;flex-direction:column;gap:13px}
+.clink{display:flex;align-items:center;gap:15px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.68);border:1px solid rgba(244,184,193,.28);backdrop-filter:blur(12px);text-decoration:none;transition:all .3s;box-shadow:0 4px 16px rgba(200,120,140,.07)}
+.clink:hover{transform:translateX(5px);box-shadow:0 8px 28px rgba(200,120,140,.14);background:rgba(255,255,255,.88)}
+.clink.dis{opacity:.55;pointer-events:none}
+.ci{width:42px;height:42px;border-radius:13px;flex-shrink:0;background:linear-gradient(135deg,rgba(244,184,193,.3),rgba(201,184,232,.3));display:flex;align-items:center;justify-content:center;font-size:18px}
+.cl{font-size:11px;color:#b08090;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
+.cv{font-size:14px;font-weight:500;color:#3d2535}
+
+/* ================================================================
+   FOOTER
+================================================================ */
+footer{border-top:1px solid rgba(244,184,193,.22);background:rgba(255,255,255,.4);backdrop-filter:blur(10px)}
+.foot-in{max-width:1100px;margin:0 auto;padding:48px 24px 28px}
+.foot-g{display:grid;gap:30px;margin-bottom:36px}
+@media(min-width:640px){.foot-g{grid-template-columns:1.3fr 1fr 1fr}}
+.fl{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.flm{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f4b8c1,#c9b8e8);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:17px;color:#fff}
+.flt{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:#3d2535}
+.fdesc{font-size:12px;color:#b08090;line-height:1.75;max-width:210px}
+.fh{font-size:11px;color:#d4a0a8;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:13px}
+.fn{display:flex;flex-direction:column;gap:7px}
+.fn button{background:none;border:none;cursor:pointer;text-align:left;font-size:13px;color:#b08090;font-family:'DM Sans',sans-serif;transition:color .2s;text-transform:capitalize}
+.fn button:hover{color:#c96b7a}
+.flinks{display:flex;flex-direction:column;gap:9px}
+.flinks a{font-size:13px;color:#b08090;text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s}
+.flinks a:hover{color:#c96b7a}
+.fbot{border-top:1px solid rgba(244,184,193,.18);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.fbot p{font-size:12px;color:#b08090}
+</style>
+</head>
+<body>
+
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+<div class="blob b3" aria-hidden="true"></div>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav id="nav">
+  <div class="ni">
+    <button class="nlogo" onclick="go('home')" aria-label="Home">
+      <div class="nmark">R</div>
+      <span class="nname">Riyana</span>
+    </button>
+    <ul class="nlinks" id="nlinks">
+      <li><button onclick="go('home')" class="act">Home</button></li>
+      <li><button onclick="go('about')">About</button></li>
+      <li><button onclick="go('education')">Education</button></li>
+      <li><button onclick="go('skills')">Skills</button></li>
+      <li><button onclick="go('projects')">Projects</button></li>
+      <li><button onclick="go('achievements')">Achievements</button></li>
+      <li><button onclick="go('contact')">Contact</button></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a class="nav-resume" href="public/resume.pdf" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Resume
+      </a>
+      <button class="hbg" id="hbg" onclick="tmenu()" aria-label="Menu">
+        <svg id="mico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <button onclick="go('home');tmenu()">Home</button>
+    <button onclick="go('about');tmenu()">About</button>
+    <button onclick="go('education');tmenu()">Education</button>
+    <button onclick="go('skills');tmenu()">Skills</button>
+    <button onclick="go('projects');tmenu()">Projects</button>
+    <button onclick="go('achievements');tmenu()">Achievements</button>
+    <button onclick="go('contact');tmenu()">Contact</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <!-- LEFT: text -->
+      <div class="hero-text">
+        <div class="badge reveal">
+          <span class="bdot"></span>
+          Open to Internship Opportunities
+        </div>
+        <h1 class="hname reveal d1">Riyana</h1>
+        <span class="hscript reveal d2">Computer Science &amp; Dreams &#9825;</span>
+        <p class="hline reveal d3">&ldquo;Turning Curiosity Into Code.&rdquo;</p>
+        <p class="hdesc reveal d4">I&rsquo;m a passionate Computer Science Engineering student exploring software development, programming and problem-solving.</p>
+        <div class="hbtns reveal d5">
+          <button class="btn btn-p" onclick="go('projects')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Explore My Work
+          </button>
+          <a class="btn btn-o" href="public/resume.pdf" download="Riyana_Resume.pdf">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </a>
+        </div>
+        <div class="hsoc reveal d6">
+          <a href="https://github.com/Riyana133" target="_blank" rel="noopener" class="slink">
+            <span class="sicon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#7a4f5e"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+            </span>
+            github.com/Riyana133
+          </a>
+          <span class="ssep">&#9679;</span>
+          <a href="mailto:rizmarizz1436@gmail.com" class="slink">
+            <span class="sicon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a4f5e" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            rizmarizz1436@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: photo -->
+      <div class="photo-col reveal d2">
+        <div class="photo-wrap">
+          <div class="pr2" aria-hidden="true"></div>
+          <div class="pr1" aria-hidden="true"></div>
+          <span class="sp sp1" aria-hidden="true"></span>
+          <span class="sp sp2" aria-hidden="true"></span>
+          <span class="sp sp3" aria-hidden="true"></span>
+          <span class="sp sp4" aria-hidden="true"></span>
+          <span class="sp sp5" aria-hidden="true"></span>
+          <div class="pframe" id="pframe">
+            <img
+              src="https://raw.githubusercontent.com/Riyana133/riz/main/riyana.jpg"
+              alt="Riyana"
+              id="pimg"
+              onerror="this.style.display='none';document.getElementById('pfallback').style.display='flex';"
+            />
+            <div class="pframe-fallback" id="pfallback" style="display:none">&#127800;</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- scroll cue -->
+    <button class="scroll-cue" onclick="go('about')" aria-label="Scroll down">
+      Scroll
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </button>
+  </div>
+</section>
+
+<div class="floral">&#10047; &#10022; &#10047; &#10022; &#10047;</div>
+
+<!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="pill-label reveal">About Me</div>
+    <div class="about-grid" style="margin-top:16px">
+      <div>
+        <h2 class="sec-title reveal">Passionate about<br><span class="gt">Code &amp; Creativity</span></h2>
+        <p class="ap reveal d1">I&rsquo;m <strong>Riyana</strong>, a second-year Computer Science Engineering student at <em>PES Institute of Technology and Management, Shivamogga</em>. I&rsquo;m driven by genuine curiosity about how software works and a love for building things.</p>
+        <p class="ap reveal d2">My journey so far has been a beautiful blend of core CS fundamentals — data structures, algorithms, and object-oriented programming — alongside practical experience with <strong>Java, Python, and C</strong>.</p>
+        <p class="ap reveal d3">I&rsquo;m actively looking for internship opportunities where I can contribute meaningfully and grow as a developer.</p>
+        <div class="stats3 reveal d4">
+          <div class="sc"><div class="sv">2nd</div><div class="sl">Year</div></div>
+          <div class="sc"><div class="sv">CSE</div><div class="sl">Branch</div></div>
+          <div class="sc"><div class="sv" style="font-size:1rem;padding-top:5px">PESITM</div><div class="sl">College</div></div>
+        </div>
+      </div>
+      <div class="trait-g">
+        <div class="tc reveal d1"><span class="ti">&#127800;</span><div class="tt">Developer Mindset</div><div class="td">Turning abstract problems into elegant, working solutions.</div></div>
+        <div class="tc reveal d2"><span class="ti">&#10024;</span><div class="tt">Curious Learner</div><div class="td">Always exploring new technologies and challenging ideas.</div></div>
+        <div class="tc reveal d3"><span class="ti">&#127919;</span><div class="tt">Goal-Oriented</div><div class="td">Building a strong foundation for a meaningful software career.</div></div>
+        <div class="tc reveal d4"><span class="ti">&#128161;</span><div class="tt">Problem Solver</div><div class="td">Enjoy breaking complex challenges into manageable steps.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="floral">&#10022; &#10047; &#10022;</div>
+
+<!-- ═══════════════════════ EDUCATION ═══════════════════════ -->
+<section id="education">
+  <div class="wrap">
+    <div class="pill-label reveal">Education</div>
+    <h2 class="sec-title reveal" style="margin-top:12px">Academic <span class="gt">Journey</span></h2>
+    <div class="edu-wrap">
+      <div class="edu-card reveal d1">
+        <div class="edu-head">
+          <div class="edu-ico">&#127891;</div>
+          <div>
+            <div class="edu-badge">&#127800; Currently Pursuing</div>
+            <div class="edu-deg">Bachelor of Engineering</div>
+            <div class="edu-br">Computer Science and Engineering</div>
+            <div class="edu-col">PES Institute of Technology and Management, Shivamogga</div>
+            <div class="edu-yr">2025 &ndash; 2029 (Expected)</div>
+          </div>
+        </div>
+        <div class="sem-sec">
+          <div class="sem-lbl">&#10022; Semester Performance</div>
+          <div class="sem-row">
+            <div class="sem-top"><span class="sem-n">1st Semester</span><span class="sem-s">8.90 <small>/ 10</small></span></div>
+            <div class="btrack"><div class="bfill bf1" id="bar1" style="width:0%"></div></div>
+          </div>
+          <div class="sem-row">
+            <div class="sem-top"><span class="sem-n">2nd Semester</span><span class="sem-s">8.45 <small>/ 10</small></span></div>
+            <div class="btrack"><div class="bfill bf2" id="bar2" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="edu-stats">
+        <div class="sc reveal d1"><div class="sv">8.68</div><div class="sl">Avg CGPA</div></div>
+        <div class="sc reveal d2"><div class="sv">2</div><div class="sl">Semesters</div></div>
+        <div class="sc reveal d3"><div class="sv">2029</div><div class="sl">Graduating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="floral">&#10047; &#10022; &#10047; &#10022; &#10047;</div>
+
+<!-- ═══════════════════════ SKILLS ═══════════════════════ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="pill-label reveal">Skills</div>
+    <h2 class="sec-title reveal" style="margin-top:12px">My <span class="gt">Toolkit</span></h2>
+    <p style="font-size:15px;color:#7a4f5e;max-width:480px;line-height:1.8;margin-bottom:40px" class="reveal d1">A growing collection of skills built through coursework, self-study, and hands-on practice.</p>
+    <div class="pill-cloud reveal d2">
+      <span class="skill-pill">Java</span><span class="skill-pill">Python</span><span class="skill-pill">C</span>
+      <span class="skill-pill">Data Structures &amp; Algorithms</span>
+      <span class="skill-pill">Object-Oriented Programming</span>
+      <span class="skill-pill">Git</span><span class="skill-pill">GitHub</span>
+      <span class="skill-pill">Problem Solving</span>
+    </div>
+    <div class="sk-cards">
+      <div class="sk-card reveal d1"><div class="ski">&#127800;</div><div class="skl">Languages</div><div class="skim"><span class="skd"></span>Java</div><div class="skim"><span class="skd"></span>Python</div><div class="skim"><span class="skd"></span>C</div></div>
+      <div class="sk-card reveal d2"><div class="ski">&#127799;</div><div class="skl">CS Fundamentals</div><div class="skim"><span class="skd"></span>Data Structures &amp; Algorithms</div><div class="skim"><span class="skd"></span>Object-Oriented Programming</div></div>
+      <div class="sk-card reveal d3"><div class="ski">&#127807;</div><div class="skl">Version Control</div><div class="skim"><span class="skd"></span>Git</div><div class="skim"><span class="skd"></span>GitHub</div></div>
+      <div class="sk-card reveal d4"><div class="ski">&#10024;</div><div class="skl">Core Abilities</div><div class="skim"><span class="skd"></span>Problem Solving</div><div class="skim"><span class="skd"></span>Logical Thinking</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="floral">&#10022; &#10047; &#10022;</div>
+
+<!-- ═══════════════════════ PROJECTS ═══════════════════════ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="pill-label reveal">Projects</div>
+    <div class="proj-hd" style="margin-top:12px">
+      <div>
+        <h2 class="sec-title reveal">Things I&rsquo;ve <span class="gt">Built</span></h2>
+        <p style="font-size:13px;color:#b08090" class="reveal d1">Replace the placeholder cards below with your real projects.</p>
+      </div>
+      <a href="https://github.com/Riyana133" target="_blank" rel="noopener" class="btn btn-o" style="font-size:13px;align-self:flex-end">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub Profile
+      </a>
+    </div>
+    <div class="proj-g">
+      <div class="pcard reveal d1"><span class="eb">editable</span><div class="pt">Project Title</div><p class="pd">Replace this with a brief description of what the project does, the problem it solves, and the technologies used. Keep it concise — 2 to 3 sentences.</p><div class="ptags"><span class="tp">Java</span><span class="tl">OOP</span></div></div>
+      <div class="pcard reveal d2"><span class="eb">editable</span><div class="pt">Project Title</div><p class="pd">Replace this with a brief description of what the project does, the problem it solves, and the technologies used. Keep it concise — 2 to 3 sentences.</p><div class="ptags"><span class="tp">Python</span><span class="tl">DSA</span></div></div>
+      <div class="pcard reveal d3"><span class="eb">editable</span><div class="pt">Project Title</div><p class="pd">Replace this with a brief description of what the project does, the problem it solves, and the technologies used. Keep it concise — 2 to 3 sentences.</p><div class="ptags"><span class="tp">C</span><span class="tl">Problem Solving</span></div></div>
+      <div class="add-c reveal d4"><div class="add-circle">&#10022;</div><span style="font-size:13px;font-style:italic">More coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="floral">&#10047; &#10022; &#10047; &#10022; &#10047;</div>
+
+<!-- ═══════════════════════ ACHIEVEMENTS ═══════════════════════ -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="pill-label reveal">Achievements</div>
+    <h2 class="sec-title reveal" style="margin-top:12px">Milestones &amp; <span class="gt">Recognition</span></h2>
+    <p style="color:#b08090;font-size:15px;max-width:480px;line-height:1.8;margin-bottom:36px;font-style:italic" class="reveal d1">Highlights from competitions, presentations, and academic activities.</p>
+    <div class="ach-card reveal d2">
+      <div class="ach-in">
+        <div class="ach-ico">&#127942;</div>
+        <div>
+          <div class="ach-bs"><span class="bg">&#11088; 1st Prize</span><span class="by">&#127800; 2025&ndash;2026</span></div>
+          <div class="at">Green Energy Chemistry Poster Presentation</div>
+          <div class="ad">Awarded first prize for a poster presentation on green energy chemistry, demonstrating strong research communication skills and technical knowledge in sustainable energy solutions.</div>
+        </div>
+      </div>
+    </div>
+    <p class="ach-more reveal d3">&#10024; More achievements coming soon &#10024;</p>
+  </div>
+</section>
+
+<div class="floral">&#10022; &#10047; &#10022;</div>
+
+<!-- ═══════════════════════ RESUME ═══════════════════════ -->
+<section id="resume">
+  <div class="wrap">
+    <div class="res-card reveal">
+      <span class="res-icon">&#128196;</span>
+      <div class="res-title">My R&eacute;sum&eacute;</div>
+      <div class="res-desc">View my resume online or download a copy — everything about my education, skills, and achievements.</div>
+      <div class="res-btns">
+        <a class="btn btn-p" href="public/resume.pdf" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View Resume
+        </a>
+        <a class="btn btn-o" href="public/resume.pdf" download="Riyana_Resume.pdf">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="floral">&#10047; &#10022; &#10047; &#10022; &#10047;</div>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="pill-label reveal">Contact</div>
+    <div class="cg" style="margin-top:16px">
+      <div>
+        <h2 class="sec-title reveal">Let&rsquo;s <span class="gt">Connect</span></h2>
+        <p class="cdesc reveal d1">I&rsquo;m open to internship opportunities, collaborative projects, and conversations about technology. Feel free to reach out through any channel below.</p>
+        <div class="cloc reveal d2"><span>&#127800;</span>&nbsp;Shivamogga, Karnataka, India</div>
+      </div>
+      <div class="clinks">
+        <a href="mailto:rizmarizz1436@gmail.com" class="clink reveal d1">
+          <div class="ci">&#128231;</div>
+          <div><div class="cl">Email</div><div class="cv">rizmarizz1436@gmail.com</div></div>
+        </a>
+        <a href="https://github.com/Riyana133" target="_blank" rel="noopener" class="clink reveal d2">
+          <div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="#7a4f5e"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg></div>
+          <div><div class="cl">GitHub</div><div class="cv">github.com/Riyana133</div></div>
+        </a>
+        <div class="clink dis reveal d3">
+          <div class="ci">&#128188;</div>
+          <div><div class="cl">LinkedIn</div><div class="cv" style="color:#b08090;font-size:13px">Add your LinkedIn URL here</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-g">
+      <div>
+        <div class="fl"><div class="flm">R</div><span class="flt">Riyana</span></div>
+        <div class="fdesc">Computer Science Engineering student with a love for building beautiful, purposeful software.</div>
+      </div>
+      <div>
+        <div class="fh">Navigate</div>
+        <div class="fn">
+          <button onclick="go('home')">Home</button>
+          <button onclick="go('about')">About</button>
+          <button onclick="go('education')">Education</button>
+          <button onclick="go('skills')">Skills</button>
+          <button onclick="go('projects')">Projects</button>
+          <button onclick="go('achievements')">Achievements</button>
+          <button onclick="go('contact')">Contact</button>
+        </div>
+      </div>
+      <div>
+        <div class="fh">Say Hello</div>
+        <div class="flinks">
+          <a href="mailto:rizmarizz1436@gmail.com"><span>&#127800;</span> rizmarizz1436@gmail.com</a>
+          <a href="https://github.com/Riyana133" target="_blank" rel="noopener"><span>&#127807;</span> github.com/Riyana133</a>
+          <a href="public/resume.pdf" target="_blank" rel="noopener"><span>&#128196;</span> View Resume</a>
+        </div>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>&#10022; Designed &amp; developed with love by <strong style="color:#c96b7a">Riyana</strong> &#10022;</p>
+      <p id="yr"></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+// Year
+document.getElementById('yr').textContent = '\u00a9 ' + new Date().getFullYear() + ' Riyana. All rights reserved.';
+
+// Scroll helper
+function go(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Navbar scroll + active section
+var navbar = document.getElementById('nav');
+var btns   = document.querySelectorAll('.nlinks button');
+var secs   = ['home','about','education','skills','projects','achievements','contact'];
+
+window.addEventListener('scroll', function() {
+  navbar.classList.toggle('sc', window.scrollY > 22);
+  var cur = 'home';
+  for (var i = 0; i < secs.length; i++) {
+    var el = document.getElementById(secs[i]);
+    if (el && window.scrollY >= el.offsetTop - 180) cur = secs[i];
+  }
+  btns.forEach(function(b) {
+    b.classList.toggle('act', b.getAttribute('onclick') === "go('" + cur + "')");
+  });
+}, { passive: true });
+
+// Mobile menu
+var mopen = false;
+function tmenu() {
+  mopen = !mopen;
+  document.getElementById('mmenu').classList.toggle('open', mopen);
+  document.getElementById('mico').innerHTML = mopen
+    ? '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+    : '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+}
+
+// Scroll reveal
+var ro = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(function(el) { ro.observe(el); });
+
+// SGPA bars
+var eduCard = document.querySelector('.edu-card');
+if (eduCard) {
+  var bo = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        document.getElementById('bar1').style.width = '89%';
+        document.getElementById('bar2').style.width = '84.5%';
+      }
+    });
+  }, { threshold: 0.4 });
+  bo.observe(eduCard);
+}
+
+// Photo check on load
+window.addEventListener('load', function() {
+  var img = document.getElementById('pimg');
+  var fb  = document.getElementById('pfallback');
+  if (img && fb && (!img.complete || img.naturalWidth === 0)) {
+    img.style.display = 'none';
+    fb.style.display  = 'flex';
+  }
+});
+</script>
+</body>
 </html>
