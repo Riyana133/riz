@@ -1,0 +1,5 @@
+To enable the resume download:
+  1. Export your resume as a PDF.
+  2. Rename it to: resume.pdf
+  3. Place it in this /public folder (replace this file).
+  4. The "Download Resume" button in the site will serve it automatically.
