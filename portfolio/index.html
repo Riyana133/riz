@@ -213,14 +213,22 @@ body{
 ================================================================ */
 #projects{padding:100px 0}
 .proj-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px}
-.proj-g{display:grid;gap:16px}
+.proj-g{display:grid;gap:20px}
 @media(min-width:640px){.proj-g{grid-template-columns:1fr 1fr}}
-@media(min-width:1024px){.proj-g{grid-template-columns:1fr 1fr 1fr}}
-.pcard{padding:24px;border-radius:22px;background:rgba(255,255,255,.68);border:1px solid rgba(244,184,193,.28);backdrop-filter:blur(16px);display:flex;flex-direction:column;transition:all .3s;position:relative;overflow:hidden;min-height:200px;box-shadow:0 4px 20px rgba(200,120,140,.07)}
+@media(min-width:1024px){.proj-g{grid-template-columns:1fr 1fr}}
+.pcard{padding:26px;border-radius:22px;background:rgba(255,255,255,.68);border:1px solid rgba(244,184,193,.28);backdrop-filter:blur(16px);display:flex;flex-direction:column;transition:all .3s;position:relative;overflow:hidden;min-height:220px;box-shadow:0 4px 20px rgba(200,120,140,.07)}
 .pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,#f4b8c1,#c9b8e8,#d4a0a8);opacity:0;transition:opacity .3s}
 .pcard:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(200,120,140,.15);background:rgba(255,255,255,.88)}
 .pcard:hover::before{opacity:1}
 .eb{position:absolute;top:12px;right:12px;font-size:10px;padding:3px 9px;border-radius:9999px;background:rgba(244,184,193,.2);border:1px solid rgba(244,184,193,.4);color:#c96b7a}
+/* status badges */
+.status-done{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 11px;border-radius:9999px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);color:#16a34a;margin-bottom:12px}
+.status-wip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 11px;border-radius:9999px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:#b45309;margin-bottom:12px}
+.status-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.status-done .status-dot{background:#4ade80}
+.status-wip .status-dot{background:#fbbf24;animation:pdot 1.5s ease-in-out infinite}
+/* project icon box */
+.proj-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;background:linear-gradient(135deg,rgba(244,184,193,.35),rgba(201,184,232,.25));border:1px solid rgba(244,184,193,.3);flex-shrink:0}
 .pt{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:#3d2535;margin-bottom:8px}
 .pd{font-size:13px;color:#b08090;line-height:1.72;flex:1}
 .ptags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
@@ -231,8 +239,36 @@ body{
 .add-circle{width:38px;height:38px;border-radius:50%;border:2px dashed currentColor;display:flex;align-items:center;justify-content:center;font-size:18px}
 
 /* ================================================================
-   ACHIEVEMENTS
+   CERTIFICATIONS
 ================================================================ */
+#certifications{padding:100px 0}
+.cert-grid{display:grid;gap:24px}
+@media(min-width:768px){.cert-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.cert-grid{grid-template-columns:1fr 1fr 1fr}}
+.cert-card{border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(244,184,193,.30);backdrop-filter:blur(20px);overflow:hidden;box-shadow:0 4px 24px rgba(228,146,158,.12),inset 0 1px 0 rgba(255,255,255,.8);transition:all .3s}
+.cert-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(200,120,140,.18)}
+.cert-img-wrap{position:relative;width:100%;height:200px;overflow:hidden;background:linear-gradient(135deg,rgba(244,184,193,.2),rgba(201,184,232,.2));cursor:pointer}
+.cert-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .4s ease}
+.cert-card:hover .cert-img-wrap img{transform:scale(1.04)}
+.cert-img-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.cert-img-fallback .cert-ph-icon{font-size:48px;opacity:.5}
+.cert-img-fallback p{font-size:12px;color:#b08090;text-align:center;padding:0 16px;line-height:1.5}
+.cert-overlay{position:absolute;inset:0;background:rgba(201,107,122,0);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.cert-card:hover .cert-overlay{background:rgba(201,107,122,.18)}
+.cert-view-btn{opacity:0;transform:scale(.85);transition:all .3s;padding:9px 20px;border-radius:9999px;background:rgba(255,255,255,.92);color:#c96b7a;font-size:12px;font-weight:600;border:1.5px solid rgba(244,184,193,.8);cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(200,100,120,.2)}
+.cert-card:hover .cert-view-btn{opacity:1;transform:scale(1)}
+.cert-body{padding:20px 22px 22px}
+.cert-platform{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 11px;border-radius:9999px;background:rgba(201,184,232,.25);border:1px solid rgba(201,184,232,.5);color:#7c5cb4;margin-bottom:10px;letter-spacing:.04em}
+.cert-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#3d2535;margin-bottom:8px;line-height:1.3}
+.cert-desc{font-size:13px;color:#b08090;line-height:1.65;margin-bottom:14px}
+.cert-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cert-tag{font-size:11px;font-weight:500;padding:3px 11px;border-radius:9999px;display:flex;align-items:center;gap:5px}
+.cert-tag-date{background:rgba(244,184,193,.2);border:1px solid rgba(244,184,193,.4);color:#c96b7a}
+.cert-tag-id{background:rgba(201,184,232,.2);border:1px solid rgba(201,184,232,.4);color:#7c5cb4;font-family:'DM Sans',monospace}
+.cert-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(244,184,193,.2);padding-top:14px}
+.cert-recipient{font-size:12px;color:#b08090;display:flex;align-items:center;gap:5px}
+.cert-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#c96b7a;text-decoration:none;padding:7px 16px;border-radius:9999px;border:1.5px solid rgba(244,184,193,.5);background:rgba(244,184,193,.1);transition:all .3s}
+.cert-link:hover{background:rgba(244,184,193,.25);border-color:#e8929e;transform:translateY(-1px);box-shadow:0 4px 12px rgba(200,100,120,.18)}
 #achievements{padding:100px 0}
 .ach-card{max-width:640px;margin:0 auto;padding:34px 38px;border-radius:28px;background:linear-gradient(135deg,rgba(255,215,100,.07),rgba(255,180,100,.04));border:1px solid rgba(212,168,67,.3);backdrop-filter:blur(20px);position:relative;overflow:hidden;box-shadow:0 8px 36px rgba(200,120,140,.1),inset 0 1px 0 rgba(255,255,255,.9)}
 .ach-card::after{content:'✦ ✦ ✦';position:absolute;bottom:16px;right:22px;font-size:10px;color:#f4b8c1;letter-spacing:6px;opacity:.6}
@@ -522,10 +558,62 @@ footer{border-top:1px solid rgba(244,184,193,.22);background:rgba(255,255,255,.4
       </a>
     </div>
     <div class="proj-g">
-      <div class="pcard reveal d1"><span class="eb">editable</span><div class="pt">Project Title</div><p class="pd">Replace this with a brief description of what the project does, the problem it solves, and the technologies used. Keep it concise — 2 to 3 sentences.</p><div class="ptags"><span class="tp">Java</span><span class="tl">OOP</span></div></div>
-      <div class="pcard reveal d2"><span class="eb">editable</span><div class="pt">Project Title</div><p class="pd">Replace this with a brief description of what the project does, the problem it solves, and the technologies used. Keep it concise — 2 to 3 sentences.</p><div class="ptags"><span class="tp">Python</span><span class="tl">DSA</span></div></div>
-      <div class="pcard reveal d3"><span class="eb">editable</span><div class="pt">Project Title</div><p class="pd">Replace this with a brief description of what the project does, the problem it solves, and the technologies used. Keep it concise — 2 to 3 sentences.</p><div class="ptags"><span class="tp">C</span><span class="tl">Problem Solving</span></div></div>
-      <div class="add-c reveal d4"><div class="add-circle">&#10022;</div><span style="font-size:13px;font-style:italic">More coming soon</span></div>
+
+      <!-- Project 1: Rain Water Detector -->
+      <div class="pcard reveal d1">
+        <div class="proj-icon">&#127783;</div>
+        <span class="status-done"><span class="status-dot"></span>Completed</span>
+        <div class="pt">Rain Water Detector</div>
+        <p class="pd">Developed a rain water detector using a rain sensor that provides immediate alerts through a buzzer and LED indicator upon detecting rainfall. The project focuses on environmental monitoring, safety, and low-cost electronic automation.</p>
+        <div class="ptags">
+          <span class="tp">Rain Sensor</span>
+          <span class="tl">Electronics</span>
+          <span class="tp">Embedded Systems</span>
+          <span class="tl">Buzzer &amp; LED</span>
+        </div>
+      </div>
+
+      <!-- Project 2: Smart Garden Box -->
+      <div class="pcard reveal d2">
+        <div class="proj-icon">&#127807;</div>
+        <span class="status-done"><span class="status-dot"></span>Completed</span>
+        <div class="pt">Smart Garden Box</div>
+        <p class="pd">Designed an automated gardening system that monitors soil moisture and activates a water pump when the soil becomes dry. Integrated LED grow lights to support plant growth and significantly reduce water wastage.</p>
+        <div class="ptags">
+          <span class="tl">Arduino</span>
+          <span class="tl">ESP8266</span>
+          <span class="tp">Soil Moisture Sensor</span>
+          <span class="tl">Water Pump</span>
+          <span class="tp">LED Grow Lights</span>
+        </div>
+      </div>
+
+      <!-- Project 3: Java Micro Project -->
+      <div class="pcard reveal d3">
+        <div class="proj-icon">&#9749;</div>
+        <span class="status-wip"><span class="status-dot"></span>In Progress</span>
+        <div class="pt">Java Micro Project &mdash; Classes &amp; Objects</div>
+        <p class="pd">Developing a Java micro project based on Object-Oriented Programming concepts, with a focus on classes and objects. The project demonstrates how OOP principles can be used to organise data and implement clean, structured program functionality.</p>
+        <div class="ptags">
+          <span class="tp">Java</span>
+          <span class="tl">OOP</span>
+          <span class="tp">Classes &amp; Objects</span>
+        </div>
+      </div>
+
+      <!-- Project 4: Digital Suggestion Box -->
+      <div class="pcard reveal d4">
+        <div class="proj-icon">&#128172;</div>
+        <span class="status-wip"><span class="status-dot"></span>In Progress</span>
+        <div class="pt">Digital Suggestion Box for Local Governance</div>
+        <p class="pd">Building a digital platform that enables citizens to share suggestions, feedback, and concerns with local authorities. The project aims to encourage citizen participation, improve communication, and support better decision-making in local governance.</p>
+        <div class="ptags">
+          <span class="tl">Software Development</span>
+          <span class="tp">Digital Platform</span>
+          <span class="tl">Problem Solving</span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
